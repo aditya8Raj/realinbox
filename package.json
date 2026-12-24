@@ -1,0 +1,57 @@
+{
+  "name": "realinbox",
+  "version": "0.1.0",
+  "description": "Stop fake signups: blocks disposable emails, temp-mail servers, temporary Gmail pools, dot and +tag tricks, and reused phones. Zero dependencies, rules you can switch on and off.",
+  "keywords": [
+    "disposable-email",
+    "temporary-email",
+    "temp-mail",
+    "fake-signup",
+    "email-validation",
+    "fraud",
+    "spam",
+    "gmail",
+    "signup",
+    "anti-abuse"
+  ],
+  "homepage": "https://github.com/aditya8Raj/realinbox#readme",
+  "bugs": {
+    "url": "https://github.com/aditya8Raj/realinbox/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aditya8Raj/realinbox.git"
+  },
+  "license": "MIT",
+  "author": "Aditya Raj",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build-data.mjs && tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "add": "node scripts/add.mjs",
+    "update-data": "node scripts/update-upstream.mjs",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0"
+  }
+}
